@@ -3,45 +3,45 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:weightSum="7">
 
-    <!-- Word Rows (6 rows, 5-letter words each) -->
     <LinearLayout
         android:id="@+id/rowsContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_weight="6"
         android:orientation="vertical"
         android:weightSum="6">
-
-        <!-- Each row is a horizontal LinearLayout of 5 EditTexts -->
-        <!-- We will generate programmatically for simplicity -->
     </LinearLayout>
 
-    <!-- Buttons -->
     <Button
         android:id="@+id/buttonAddWord"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Add Word" />
+        android:text="Add Word"
+        android:layout_marginTop="8dp" />
 
     <Button
         android:id="@+id/buttonSubmit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Submit" />
+        android:text="Submit"
+        android:layout_marginTop="8dp" />
 
     <Button
         android:id="@+id/buttonRestart"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Restart" />
+        android:text="Restart"
+        android:layout_marginTop="8dp" />
 
     <Button
         android:id="@+id/buttonClear"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Clear" />
+        android:text="Clear"
+        android:layout_marginTop="8dp" />
 
     <TextView
         android:id="@+id/textViewMessage"
@@ -54,3 +54,4 @@
         android:paddingTop="8dp" />
 
 </LinearLayout>
+

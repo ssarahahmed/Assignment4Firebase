@@ -3,7 +3,6 @@ package com.example.assignment4_firebase;
 import androidx.appcompat.app.AppCompatActivity;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -32,6 +31,9 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<EditText[]> rows;
     int currentRowIndex = 0;
     final int TOTAL_ROWS = 6;
+
+    ArrayList<Character> requiredLetters = new ArrayList<>();
+    boolean hardMode = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
                 et.setLayoutParams(params);
                 et.setTextSize(18);
                 et.setMaxLines(1);
+                et.setAllCaps(true);
+                et.setTextColor(Color.BLACK);
                 et.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(1)});
                 row.addView(et);
                 letters[j] = et;
@@ -96,6 +100,7 @@ public class MainActivity extends AppCompatActivity {
         buttonRestart.setOnClickListener(v -> {
             pickRandomTarget();
             clearAllRows();
+            requiredLetters.clear();
             textViewMessage.setText("");
         });
 
@@ -130,9 +135,17 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        if (hardMode) {
+            for (char c : requiredLetters) {
+                if (!userWord.contains(String.valueOf(c))) {
+                    Toast.makeText(this, "Hard Mode: Include all letters from previous correct guesses!", Toast.LENGTH_LONG).show();
+                    return;
+                }
+            }
+        }
+
         colorRow(currentRow, userWord);
         lockRow(currentRow);
-
 
         if (userWord.equals(targetWord)) {
             textViewMessage.setText("🎉 You Win!");
@@ -162,8 +175,8 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         currentRowIndex = 0;
+        requiredLetters.clear();
     }
-
 
     private void clearCurrentRow() {
         if (currentRowIndex < TOTAL_ROWS) {
@@ -184,6 +197,9 @@ public class MainActivity extends AppCompatActivity {
             if (guess.charAt(i) == targetChars[i]) {
                 row[i].setBackgroundColor(Color.parseColor("#00FF00"));
                 matched[i] = true;
+                if (hardMode && !requiredLetters.contains(guess.charAt(i))) {
+                    requiredLetters.add(guess.charAt(i));
+                }
             }
         }
 
@@ -198,12 +214,11 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
                 if (found) {
-                    row[i].setBackgroundColor(Color.parseColor("#FFFF00"));
+                    row[i].setBackgroundColor(Color.parseColor("#FFFF00")); // yellow
                 } else {
-                    row[i].setBackgroundColor(Color.parseColor("#D3D3D3"));
+                    row[i].setBackgroundColor(Color.parseColor("#D3D3D3")); // gray
                 }
             }
         }
     }
-
 }

@@ -1,6 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-xmlns:android="http://schemas.android.com/apk/res/android">
-
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.assignment4_firebase">
 
     <application
         android:allowBackup="true"
@@ -9,9 +9,9 @@ xmlns:android="http://schemas.android.com/apk/res/android">
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar">
 
+        <activity android:name=".Addwords" />
 
-        <activity android:name="com.example.assignment4_firebase.Addwords" />
-        <activity android:name="com.example.assignment4_firebase.MainActivity"
+        <activity android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -19,8 +19,6 @@ xmlns:android="http://schemas.android.com/apk/res/android">
             </intent-filter>
         </activity>
 
-
     </application>
-
 
 </manifest>
