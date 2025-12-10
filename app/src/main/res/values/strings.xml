@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Assignment 4 - Firebase</string>
+    <string name="enter_a_word">Enter a word</string>
+    <string name="save_word">Save Word</string>
+</resources>
